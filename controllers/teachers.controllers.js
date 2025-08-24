@@ -20,12 +20,30 @@ function addTeacher(req, res) {
   const errors = validationResult(req)
   if (errors.isEmpty()) {
     teachersArray.push(req.body)
-    res.json(req.body)
+    res.send("Added Successfully")
   } else {
-    res.json(errors)
+    // console.log(req)
+    for (const key in req) {
+      if (req.hasOwnProperty(key)) {
+        console.log(key)
+      }
+    }
+    console.log(req.body)
+    res.status(400).json(errors)
   }
  res.end()
 }
 
+function editTeacher(req, res) {
+  const errors = validationResult(req)
+  if (errors.isEmpty()) {
+    teachersArray[req.params.teacherId] = {...teachersArray[req.params.teacherId], ...req.body}
+    res.json(teachersArray[req.params.teacherId])
+    console.log(req.body)
+  } else {
+    res.status(400).json(errors)
+  }
+}
 
-module.exports = { getTeachers, getATeacher, addTeacher}
+module.exports = { getTeachers, getATeacher, addTeacher, editTeacher}
+
