@@ -1,0 +1,23 @@
+[
+  {   
+      "f_name": "Osama",
+      "m_names": "Moaath",
+      "l_name": "sami",
+      "phone_number": "777888999",
+      "first_term_id": 8
+  }, 
+  {   
+      "f_name": "Saeed",
+      "m_names": "Ali",
+      "l_name": "Alaqua",
+      "phone_number": "777888999",
+      "first_term_id": 8
+  }, 
+  {   
+      "f_name": "Kareem",
+      "m_names": "Hadi",
+      "l_name": "Al-ahdal",
+      "phone_number": "777888999",
+      "first_term_id": 8
+  } 
+]
