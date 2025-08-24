@@ -1,4 +1,5 @@
 const teachersArray = require('../data/teachers.data.json')
+const { body, validationResult } = require('express-validator')
 
 const getTeachers = (req, res) => {
   res.json(teachersArray)
@@ -16,6 +17,13 @@ function getATeacher(req, res){
 }
 
 function addTeacher(req, res) {
+  const errors = validationResult(req)
+  if (errors.isEmpty()) {
+    teachersArray.push(req.body)
+    res.json(req.body)
+  } else {
+    res.json(errors)
+  }
  res.end()
 }
 
