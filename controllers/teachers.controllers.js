@@ -20,15 +20,8 @@ function addTeacher(req, res) {
   const errors = validationResult(req)
   if (errors.isEmpty()) {
     teachersArray.push(req.body)
-    res.send("Added Successfully")
+    res.json({msg: "Added Successfully"})
   } else {
-    // console.log(req)
-    for (const key in req) {
-      if (req.hasOwnProperty(key)) {
-        console.log(key)
-      }
-    }
-    console.log(req.body)
     res.status(400).json(errors)
   }
  res.end()
