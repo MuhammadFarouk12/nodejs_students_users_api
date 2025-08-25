@@ -1,9 +1,5 @@
 const Student = require('../models/students.model.js')
 
-Student.find().then(data=>{
-  // console.log(data)
-})
-
 let studentsArray = require('../data/students.data.json')
 const { body, validationResult } = require('express-validator')
 

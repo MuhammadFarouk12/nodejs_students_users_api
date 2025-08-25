@@ -1,13 +1,15 @@
 const teachersArray = require('../data/teachers.data.json')
 const { body, validationResult } = require('express-validator')
+const Teacher = require('../models/teachers.model.js')
 
-const getTeachers = (req, res) => {
-  res.json(teachersArray)
+const getTeachers = async (req, res) => {
+  res.json(await Teacher.find())
   res.end()
 }
 
-function getATeacher(req, res){
-  const targetedTeacher = teachersArray[req.params.teacherId]
+async function getATeacher(req, res){
+  const targetedTeacherIndex = req.params.teacherId
+  const targetedTeacher = await Teacher.find({_id: targetedTeacherIndex})
   if(targetedTeacher){
     res.json(targetedTeacher) 
   } else {
@@ -16,10 +18,11 @@ function getATeacher(req, res){
   res.end()
 }
 
-function addTeacher(req, res) {
+ async function addTeacher(req, res) {
   const errors = validationResult(req)
   if (errors.isEmpty()) {
-    teachersArray.push(req.body)
+    // teachersArray.push(req.body)
+    await (new Teacher(req.body)).save()
     res.json({msg: "Added Successfully"})
   } else {
     res.status(400).json(errors)
@@ -27,20 +30,23 @@ function addTeacher(req, res) {
  res.end()
 }
 
-function editTeacher(req, res) {
+async function editTeacher(req, res) {
   const errors = validationResult(req)
   if (errors.isEmpty()) {
-    teachersArray[req.params.teacherId] = {...teachersArray[req.params.teacherId], ...req.body}
-    res.json(teachersArray[req.params.teacherId])
-    console.log(req.body)
+    await Teacher.updateOne({_id: req.params.teacherId}, req.body)
+    res.json(await Teacher.find({_id: req.params.teacherId}))
   } else {
     res.status(400).json(errors)
   }
 }
 
-const deleteTeacher = (req, res) => {
-  teachersArray.splice(req.params.teacherId, 1)
-  res.json({msg: `Teacher ${req.params.teacherId} Deleted Successfully`})
+const deleteTeacher = async (req, res) => {
+  try {
+    await Teacher.deleteOne({_id: req.params.teacherId}) 
+    res.json({msg: `Teacher ${req.params.teacherId} Deleted Successfully`})
+  } catch (error) {
+    res.status(404).json({msg: `Teacher ${req.params.teacherId} Doesn't Exist 404`})
+  }
 }
 
 module.exports = { getTeachers, getATeacher, addTeacher, editTeacher, deleteTeacher}

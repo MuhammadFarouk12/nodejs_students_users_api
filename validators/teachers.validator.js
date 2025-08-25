@@ -8,7 +8,7 @@ const teacherAddValidation = [
   body('m_names')
   .optional()
   .isLength({min: 3})
-  .withMessage('This is required and must be more than 3 chars'),
+  .withMessage('This must be more than 3 chars'),
   body('l_name')
   .exists()
   .isLength({min: 3})
