@@ -8,5 +8,6 @@ teachersRouter
   .get('/:teacherId', teachersControllers.getATeacher)
   .post('/', teacherAddValidation, teachersControllers.addTeacher)
   .patch('/:teacherId', teacherEditValidation, teachersControllers.editTeacher)
+  .delete('/:teacherId', teachersControllers.deleteTeacher)
 
 module.exports = teachersRouter

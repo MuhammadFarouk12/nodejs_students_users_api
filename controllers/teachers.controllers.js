@@ -38,5 +38,9 @@ function editTeacher(req, res) {
   }
 }
 
-module.exports = { getTeachers, getATeacher, addTeacher, editTeacher}
+const deleteTeacher = (req, res) => {
+  teachersArray.splice(req.params.teacherId, 1)
+  res.json({msg: `Teacher ${req.params.teacherId} Deleted Successfully`})
+}
 
+module.exports = { getTeachers, getATeacher, addTeacher, editTeacher, deleteTeacher}
