@@ -9,5 +9,6 @@ router
   .patch('/:studentId', validateEditStudent, controllers.editStudent)
   .get('/:studentId', controllers.getAStudent)
   .get('/', controllers.getStudents)
+  .delete('/:studentId', controllers.deleteAStudent)
 
 module.exports = router
