@@ -1,6 +1,4 @@
 const Student = require('../models/students.model.js')
-
-let studentsArray = require('../data/students.data.json')
 const { body, validationResult } = require('express-validator')
 
 const getStudents = async (req, res)=>{

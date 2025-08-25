@@ -1,4 +1,3 @@
-const teachersArray = require('../data/teachers.data.json')
 const { body, validationResult } = require('express-validator')
 const Teacher = require('../models/teachers.model.js')
 
