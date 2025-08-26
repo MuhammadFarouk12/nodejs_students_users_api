@@ -1,6 +1,6 @@
-const url = "mongodb://localhost:27017/oeams"
 const mongoose = require('mongoose')
-mongoose.connect(url).then(_=>{})
+require('dotenv').config()
+mongoose.connect(process.env.URL).then(_=>{})
 
 const studentsSchema = new mongoose.Schema({
   f_name: {

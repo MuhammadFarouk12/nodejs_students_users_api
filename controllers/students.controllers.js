@@ -1,39 +1,45 @@
 const Student = require('../models/students.model.js')
 const { body, validationResult } = require('express-validator')
+const {SUCCESS, FAIL, ERROR} = require('../utils/httpStatusText.js')
 
 const getStudents = async (req, res)=>{
-  res.json(await Student.find())
+  const limit = req.query.limit || 2
+  const page = req.query.page || 2
+  let skip = (page - 1) * limit
+  res.json({
+    status: SUCCESS,
+    data: {
+      "students": await Student.find({}, {__v: false}).limit(limit).skip(skip)
+    }
+})
   res.end()
 }
 
 const addStudent = async (req, res)=>{
   const errors = validationResult(req)
   if (!errors.isEmpty()) {
-    res.status(400).json(errors)
+    res.status(400).json({status: FAIL, data: null, message: errors.errors[0].msg})
   }
   else {
-    (await new Student(req.body)).save()
-    res.json({data: await Student.find()})
+    const newStudent = await new Student(req.body)
+    newStudent.save()
+    res.status(200).json({status: SUCCESS, data: newStudent})
   }
   res.end()
 }
 
 const editStudent = async (req, res)=>{
-  const erros = validationResult(req)
-  if (!erros.isEmpty()) {
-    res.status(400).json(erros)
+  const errors = validationResult(req)
+  if (!errors.isEmpty()) {
+    res.status(400).json({status: FAIL, message:errors.errors[0].msg})
   } 
   else {
     const stdid = req.params.studentId
     try{
       await Student.updateOne({_id: stdid}, {$set: req.body})
-      let successMsg = '' 
-      for (const val in req.body) {
-          successMsg += `${val}: ${req.body[val]}, ` 
-        }
-      res.json(`Student number: ${stdid} has now the value(s) ${successMsg}`)
+      res.json({status: SUCCESS, data: {_id: stdid}})
     } catch (err){
-      res.status(404).json(`Student number: ${stdid} doesn't exist`)
+      res.status(404).json({status: ERROR, data: null, message: err.message})
     }
   }
   res.end()
@@ -45,12 +51,17 @@ const getAStudent = async (req, res)=>{
   try{
     targetedStudent = await Student.findOne({_id: targetedStudent})
     if (targetedStudent) {
-      res.status(200).json(targetedStudent)
+      res.status(200).json({
+        "status": SUCCESS,
+        "data": {
+          "student": targetedStudent
+        }
+      })
     } else {
-      res.status(404).json({msg: `Hmmmmm... the student with id ${req.params.studentId} doesn't exist 404`})
+      res.status(404).json({status: FAIL, data: {student: "Student Not Found"}})
     }
   } catch (err) {
-     res.json(err) 
+     res.status(400).json({status: ERROR, data: null, message: err.message, code: 400}) 
   }
   res.end()
 }
@@ -59,7 +70,10 @@ const deleteAStudent = async(req, res) => {
   stdId = req.params.studentId
   try {
     await Student.deleteOne({_id: stdId})
-    res.json({msg: `Student with id ${stdId} deleted successfully`})
+    res.json({
+      "status": SUCCESS,
+      "data": null
+    })
   } catch(err){
     res.status(404).json({msg: err})
   }

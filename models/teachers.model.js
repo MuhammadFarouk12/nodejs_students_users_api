@@ -1,5 +1,7 @@
 const mongoose = require('mongoose') 
-mongoose.connect('mongodb://localhost:27017/oeams')
+require('dotenv').config()
+mongoose.connect(process.env.URL)
+
 const teacherSchema = new mongoose.Schema({
   f_name: {
     required: true,
