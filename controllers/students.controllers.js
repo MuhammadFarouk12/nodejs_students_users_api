@@ -45,8 +45,8 @@ const editStudent = async (req, res)=>{
   res.end()
 }
 
-const getAStudent = async (req, res)=>{
-  // const targetedStudent = studentsArray[req.params.studentId]
+const getAStudent = 
+async (req, res)=>{
   let targetedStudent = req.params.studentId
   try{
     targetedStudent = await Student.findOne({_id: targetedStudent})
@@ -65,14 +65,12 @@ const getAStudent = async (req, res)=>{
   }
   res.end()
 }
-
-const deleteAStudent = async(req, res) => {
+const deleteAStudent = async(req, res, next) => {
   stdId = req.params.studentId
   try {
-    await Student.deleteOne({_id: stdId})
     res.json({
       "status": SUCCESS,
-      "data": null
+      "data": null,
     })
   } catch(err){
     res.status(404).json({msg: err})
