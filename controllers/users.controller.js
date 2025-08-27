@@ -22,7 +22,8 @@ const register = async (req, res) => {
         lastName: lastName,
         email: email,
         password: await bcrypt.hash(password, 10),
-        role: req.body.role || "USER"
+        role: req.body.role || "USER",
+        avatar: req.file.filename
       })
     const token = await getToken({email: newUser.email, id: newUser._id, role: newUser.role}, '1d')
     newUser.token = token 

@@ -27,6 +27,10 @@ const userSchema = new mongoose.Schema({
     type: String,
     enum: [ADMIN, USER, MANAGER],
     default: USER
+  },
+  avatar: {
+    type: String,
+    default: '/uploads/profile.png'
   }
 })
 module.exports = mongoose.model('User', userSchema)
